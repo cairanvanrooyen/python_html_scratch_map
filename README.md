@@ -1,12 +1,14 @@
-# Digital Scratch Map 🗺️
+# Digital Scratch Map
 
 A Python-powered digital scratch map that reveals the countries you've visited in colour on a clean, monochrome world map. Each visited country is filled with a unique colour (no adjacent countries share the same colour), labelled with the country name, and dotted with the cities you've been to. Generates a standalone HTML file you can host on your website or open locally.
 
-Disclaimer: this was a fun side project that was coded almost entirely by Claude Opus 4.6 with some light manual editing. AI did all the heavy lifting. If you have any questions about how it works, feel free to ask!
+Disclaimer: this was a fun side project that was coded almost entirely by Claude Opus 4.6 with some manual editing. AI did all the heavy lifting.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Plotly](https://img.shields.io/badge/Plotly-interactive-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
+
+![Digital Scratch Map Preview](screengrab.png)
 
 ## Features
 
@@ -25,6 +27,8 @@ Disclaimer: this was a fun side project that was coded almost entirely by Claude
 ## Preview
 
 The generated map shows country outlines on a light grey background. Countries you've visited are filled in distinct colours with the country name displayed. Small dark dots mark each city you've been to.
+
+To see my personal map online, check out [https://cairanvanrooyen.com/assets/html/scratch_map.html](https://cairanvanrooyen.com/assets/html/scratch_map.html).
 
 ## Project Structure
 
@@ -49,8 +53,8 @@ digital_scratch_map/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/digital_scratch_map.git
-cd digital_scratch_map
+git clone https://github.com/cairanvanrooyen/python_html_scratch_map.git
+cd python_html_scratch_map
 ```
 
 ### 2. Create a virtual environment (recommended)
@@ -79,8 +83,6 @@ Edit `cities.json` with the cities you've visited. Use the format `"City, Countr
     "Reykjavik, Iceland"
 ]
 ```
-
-> **Tip:** Be as specific as you like — `"Lauterbrunnen, Switzerland"` works just as well as `"Berlin, Germany"`.
 
 ### 5. Generate the map
 
@@ -184,17 +186,6 @@ projection_type="mercator"
 projection_type="orthographic"    # globe view
 projection_type="equirectangular"
 ```
-
-## Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| `Could not find coordinates for 'X'` | Check the city/country name spelling in `cities.json` |
-| `GeocoderTimedOut` | The Nominatim service was slow — the script retries automatically (up to 3 times). If it persists, wait a moment and re-run. |
-| `ModuleNotFoundError` | Make sure you've activated your venv and run `pip install -r requirements.txt` |
-| Map looks empty | Ensure `cities.json` is valid JSON (trailing commas will cause errors) |
-| Country name looks wrong | Add an override in `DISPLAY_NAMES` in `country_data.py` |
-| Stale geocode data | Delete `.geocache.json` and re-run to force a fresh lookup |
 
 ## Dependencies
 
